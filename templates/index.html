@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Autism Detection</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #007BFF;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .section-title {
+            margin-top: 25px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            border-radius: 8px;
+            background: #e8f0fe;
+            color: #1a73e8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Autism Prediction Web App</h2>
+
+    <form method="POST">
+
+        <div class="section-title">Basic Information</div>
+
+        <label>Age:</label>
+        <input type="number" name="age" required>
+
+        <label>Gender:</label>
+        <select name="gender" required>
+            <option value="f">Female</option>
+            <option value="m">Male</option>
+        </select>
+
+        <label>Ethnicity:</label>
+        <select name="ethnicity" required>
+            <option value="?">?</option>
+            <option value="White-European">White-European</option>
+            <option value="Middle Eastern ">Middle Eastern</option>
+            <option value="Pasifika">Pasifika</option>
+            <option value="Black">Black</option>
+            <option value="Others">Others</option>
+            <option value="Hispanic">Hispanic</option>
+            <option value="Asian">Asian</option>
+            <option value="Turkish">Turkish</option>
+            <option value="South Asian">South Asian</option>
+            <option value="Latino">Latino</option>
+            <option value="others">others</option>
+        </select>
+
+        <label>Country of Residence:</label>
+        <select name="contry_of_res" required>
+            <option value="India">India</option>
+            <option value="United States">United States</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Australia">Australia</option>
+            <option value="Canada">Canada</option>
+            <option value="Pakistan">Pakistan</option>
+            <option value="Bangladesh">Bangladesh</option>
+            <option value="Iran">Iran</option>
+            <option value="France">France</option>
+            <option value="Germany">Germany</option>
+            <option value="Spain">Spain</option>
+            <option value="Japan">Japan</option>
+            <option value="China">China</option>
+            <option value="Brazil">Brazil</option>
+        </select>
+
+        <div class="section-title">Medical History</div>
+
+        <label>Born with Jaundice?</label>
+        <select name="jaundice" required>
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+        </select>
+
+        <label>Family Member with Autism?</label>
+        <select name="austim" required>
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+        </select>
+
+        <div class="section-title">Autism Screening Questions</div>
+
+        <label>A1: Does the person find it difficult to make new friends?</label>
+        <select name="A1_Score" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>A2: Does the person prefer doing things alone?</label>
+        <select name="A2_Score" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>A3: Does the person find it hard to understand other people's feelings?</label>
+        <select name="A3_Score" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>A4: Does the person have difficulty understanding jokes or sarcasm?</label>
+        <select name="A4_Score" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>A5: Does the person notice small sounds or details others do not?</label>
+        <select name="A5_Score" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>A6: Does the person get upset if routine is changed?</label>
+        <select name="A6_Score" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>A7: Does the person find it hard to keep conversation going?</label>
+        <select name="A7_Score" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>A8: Does the person avoid eye contact?</label>
+        <select name="A8_Score" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>A9: Does the person have difficulty understanding social situations?</label>
+        <select name="A9_Score" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>A10: Does the person become anxious in social settings?</label>
+        <select name="A10_Score" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <div class="section-title">Other Information</div>
+
+        <label>Used Screening App Before?</label>
+        <select name="used_app_before" required>
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+        </select>
+
+        <label>Relation:</label>
+        <select name="relation" required>
+            <option value="Self">Self</option>
+            <option value="Parent">Parent</option>
+            <option value="Relative">Relative</option>
+            <option value="Health care professional">Health care professional</option>
+            <option value="Others">Others</option>
+            <option value="?">?</option>
+        </select>
+
+        <button type="submit">Predict Autism</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            <p style="font-size: 13px; color: #666; text-align:center;">
+  Disclaimer: This tool is for autism screening support only. It is not a medical diagnosis.
+</p>
+            {{ prediction }} <br><br>
+            ASD Probability: {{ probability }}%
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
